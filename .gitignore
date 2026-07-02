@@ -1,0 +1,28 @@
+# RabbitMQ MiniLab — .gitignore
+
+# Build output
+bin/
+obj/
+
+# SQLite database (runtime artifact)
+*.db
+*.db-shm
+*.db-wal
+
+# Serilog rolling log files
+logs/
+*.log
+
+# .NET user secrets and local overrides
+appsettings.*.local.json
+**/Properties/launchSettings.json
+
+# IDE
+.vs/
+.vscode/
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+RabbitMinLab/

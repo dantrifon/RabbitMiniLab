@@ -1,0 +1,25 @@
+@ProducerApi_HostAddress = http://localhost:5148
+
+### Happy path
+POST {{ProducerApi_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-001",
+  "amount": 99.99,
+  "items": ["item-A", "item-B"]
+}
+
+###
+
+### Trigger retry + DLQ (customerId contains "fail")
+POST {{ProducerApi_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "fail-customer",
+  "amount": 10.00,
+  "items": ["item-X"]
+}
+
+###
